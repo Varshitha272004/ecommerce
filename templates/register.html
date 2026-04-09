@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EliteShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Sora:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           GLOBAL STYLES & ANIMATIONS
+           ============================================ */
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(102, 126, 234, 0.8);
+            }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes jumping {
+            0%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-12px); }
+            60% { transform: translateY(-6px); }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ============================================
+           BODY & BACKGROUND
+           ============================================ */
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* Animated background blobs */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        body::after {
+            width: 300px;
+            height: 300px;
+            bottom: -80px;
+            left: -80px;
+            animation: float 10s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        /* ============================================
+           REGISTER CONTAINER
+           ============================================ */
+
+        .register-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px 40px;
+            animation: slideInUp 0.8s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle background pattern */
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.03) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* ============================================
+           REGISTER HEADER
+           ============================================ */
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 1;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .register-header h2 {
+            color: #2d3436;
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .register-header p {
+            color: #636e72;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================
+           ALERTS
+           ============================================ */
+
+        .alert {
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: none;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            animation: slideInDown 0.6s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(81, 207, 102, 0.3);
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #ffd43b 0%, #fab005 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(250, 176, 5, 0.3);
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, #4c6ef5 0%, #3b5bdb 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(76, 110, 245, 0.3);
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        /* ============================================
+           FORM STYLING
+           ============================================ */
+
+        .register-form {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            animation: slideInUp 0.8s ease both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+
+        .form-group label {
+            color: #2d3436;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group label i {
+            font-size: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group input {
+            border: 2px solid #e9ecef;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            background: #f8f9ff;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #2d3436;
+            width: 100%;
+        }
+
+        .form-group input::placeholder {
+            color: #b2bec3;
+            font-weight: 400;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .form-group input:valid {
+            border-color: #51cf66;
+        }
+
+        /* ============================================
+           FORM ROW STYLING
+           ============================================ */
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            animation: slideInUp 0.8s ease 0.35s both;
+        }
+
+        .row-2 .form-group {
+            animation: none;
+            margin-bottom: 22px;
+        }
+
+        /* ============================================
+           REGISTER BUTTON
+           ============================================ */
+
+        .btn-register {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 14px 20px;
+            font-weight: 700;
+            border-radius: 12px;
+            width: 100%;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.8s ease 0.7s both;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-register::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 45px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-register:hover::before {
+            left: 100%;
+        }
+
+        .btn-register:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-register i {
+            font-size: 1.1rem;
+            animation: jumping 0.8s infinite;
+        }
+
+        .btn-register:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            animation: pulse-glow 1s infinite;
+        }
+
+        /* ============================================
+           FORM FOOTER
+           ============================================ */
+
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+            animation: slideInUp 0.8s ease 0.8s both;
+        }
+
+        .form-footer p {
+            color: #636e72;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        .form-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .form-footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .form-footer a:hover {
+            color: #764ba2;
+        }
+
+        .form-footer a:hover::after {
+            width: 100%;
+        }
+
+        /* ============================================
+           PASSWORD STRENGTH INDICATOR
+           ============================================ */
+
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff6b6b 0%, #fab005 50%, #51cf66 100%);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .password-text {
+            font-size: 0.75rem;
+            margin-top: 5px;
+            color: #b2bec3;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 40px 25px;
+            }
+
+            .register-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .logo-icon {
+                font-size: 2.8rem;
+            }
+
+            .btn-register {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+            }
+
+            .row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-wrapper {
+                max-width: 100%;
+            }
+
+            .register-container {
+                padding: 30px 20px;
+            }
+
+            .register-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .register-header p {
+                font-size: 0.9rem;
+            }
+
+            .logo-icon {
+                font-size: 2.2rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input {
+                font-size: 0.9rem;
+                padding: 10px 12px;
+            }
+
+            .btn-register {
+                padding: 11px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-wrapper">
+        <div class="register-container">
+            <div class="register-header">
+                <div class="logo-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2>Join EliteShop</h2>
+                <p>Create your account and start shopping</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                            {% if category == 'error' %}
+                                <i class="fas fa-exclamation-circle"></i>
+                            {% elif category == 'success' %}
+                                <i class="fas fa-check-circle"></i>
+                            {% else %}
+                                <i class="fas fa-info-circle"></i>
+                            {% endif %}
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Register Form -->
+            <form method="POST" action="{{ url_for('auth.register') }}" class="register-form" id="registerForm">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" class="form-control" id="username" name="username" placeholder="Choose a unique username" required minlength="3">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="row-2">
+                    <div class="form-group">
+                        <label for="first_name">
+                            <i class="fas fa-smile"></i> First Name
+                        </label>
+                        <input type="text" class="form-control" id="first_name" name="first_name" placeholder="John">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">
+                            <i class="fas fa-smile"></i> Last Name
+                        </label>
+                        <input type="text" class="form-control" id="last_name" name="last_name" placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="Create a strong password" required minlength="6">
+                    <div class="password-strength">
+                        <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                    </div>
+                    <div class="password-text" id="passwordText">Password strength: Weak</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">
+                        <i class="fas fa-check-circle"></i> Confirm Password
+                    </label>
+                    <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required minlength="6">
+                </div>
+
+                <button type="submit" class="btn btn-register">
+                    <i class="fas fa-arrow-right"></i> Create Account
+                </button>
+            </form>
+
+            <div class="form-footer">
+                <p>Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Password Strength Indicator
+        const passwordInput = document.getElementById('password');
+        const passwordStrengthBar = document.getElementById('passwordStrengthBar');
+        const passwordText = document.getElementById('passwordText');
+
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            let text = 'Weak';
+            let color = '#ff6b6b';
+
+            if (password.length >= 6) strength += 25;
+            if (password.length >= 10) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password) || /[!@#$%^&*]/.test(password)) strength += 25;
+
+            if (strength <= 25) {
+                text = 'Very Weak';
+                color = '#ff6b6b';
+            } else if (strength <= 50) {
+                text = 'Weak';
+                color = '#fab005';
+            } else if (strength <= 75) {
+                text = 'Good';
+                color = '#4c6ef5';
+            } else {
+                text = 'Strong';
+                color = '#51cf66';
+            }
+
+            passwordStrengthBar.style.width = strength + '%';
+            passwordStrengthBar.style.background = `linear-gradient(90deg, ${color} 0%, ${color} 100%)`;
+            passwordText.textContent = `Password strength: ${text}`;
+        });
+
+        // Form Validation
+        const form = document.getElementById('registerForm');
+        form.addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Passwords do not match!');
+                return false;
+            }
+
+            if (password.length < 6) {
+                e.preventDefault();
+                alert('Password must be at least 6 characters long!');
+                return false;
+            }
+        });
+
+        // Smooth animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideInUp 0.8s ease forwards';
+                }
+            });
+        });
+
+        document.querySelectorAll('.form-group').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
